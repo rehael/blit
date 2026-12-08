@@ -489,7 +489,6 @@ impl<A: Application> ApplicationHandler<Event<A::Input>> for Runner<A> {
                 self.inputs.push(Input::MouseLeave);
             }
             WindowEvent::Focused(true) => {
-                // let the app react to focus, e.g. refresh data that changed meanwhile
                 self.tree.request_frame();
                 self.window.request_redraw();
             }
