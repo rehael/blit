@@ -35,6 +35,13 @@ impl<G: GraphicsBackend> DesktopContext<G> {
         }
     }
 
+    /// the native window, once the event loop has created it
+    ///
+    /// set before the `init` closure of [`run`](crate::run) runs
+    pub fn window(&self) -> Option<&Arc<Window>> {
+        self.window.as_ref()
+    }
+
     /// Sets the native window title and returns whether a window was available.
     pub fn set_title(&self, title: &str) -> bool {
         let Some(window) = &self.window else {
